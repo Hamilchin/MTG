@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade Guesser · Star Trek</title>
+<meta name="description" content="Guess the 17Lands grade of each card in Magic's Star Trek set, then see its real win rates.">
+<meta name="theme-color" content="#0a0d16">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <a class="home" href="../">MTG tools</a>
+    <h1>Grade Guesser <span class="set">Star Trek</span></h1>
+    <p class="cite" id="cite">Grades and win rates from <a href="https://www.17lands.com/public_datasets" target="_blank" rel="noopener">17Lands public data</a>.</p>
+  </div>
+  <nav class="actions">
+    <button type="button" class="pill" id="filtersBtn" aria-expanded="false" aria-controls="filters">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" /></svg>
+      <span>Filter</span><span class="count" id="filterCount"></span>
+    </button>
+    <button type="button" class="pill" id="shuffleBtn" title="Shuffle the deck">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3.5c3.5 0 4.5 8 8 8H17M3 14h3.5c1.4 0 2.4-1.3 3.2-2.9M12.3 8.9C13.1 7.3 14 6 15.5 6H17M15 4l2 2-2 2M15 12l2 2-2 2" /></svg>
+      <span>Shuffle</span>
+    </button>
+    <button type="button" class="pill" id="historyBtn" aria-controls="history">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V9M10 16V4M16 16v-5" /></svg>
+      <span>Record</span>
+    </button>
+  </nav>
+</header>
+
+<section class="filters" id="filters" hidden>
+  <div class="frow">
+    <span class="flabel">Rarity</span>
+    <div class="chips" id="rarityChips"></div>
+  </div>
+  <div class="frow">
+    <span class="flabel">Color</span>
+    <div class="chips" id="colorChips"></div>
+  </div>
+  <div class="frow toggles">
+    <label class="toggle"><input type="checkbox" id="skipSeen"><span></span>Skip cards I've guessed</label>
+    <label class="toggle"><input type="checkbox" id="lowData"><span></span>Include cards without a grade yet <em id="lowDataCount"></em></label>
+  </div>
+</section>
+
+<main class="stage" id="stage">
+  <div class="progress"><div class="bar" id="progressBar"></div></div>
+  <div class="loading" id="loading">Loading the set…</div>
+</main>
+
+<div class="sheet" id="history" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="historyTitle">Your record</h2>
+      <button type="button" class="icon" id="historyClose" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" /></svg>
+      </button>
+    </div>
+    <div id="historyBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

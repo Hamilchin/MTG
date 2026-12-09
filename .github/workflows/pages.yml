@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 # Publishes the hub page (site/) at the root and each project under its own folder:
 #   https://<user>.github.io/<repo>/                  ← site/index.html
 #   https://<user>.github.io/<repo>/limited-grades/   ← limited-grades/
+#   https://<user>.github.io/<repo>/grade-guesser/    ← grade-guesser/ (static, copied as it is)
 # Runs on every push to main and every 6 hours to refresh card data. Limited Grades includes 17Lands
 # grades only when the repository variable INCLUDE_17LANDS is "true".
 on:
@@ -65,6 +66,8 @@ jobs:
           mkdir -p _site
           cp -R site/. _site/
           cp -R limited-grades/dist _site/limited-grades
+          cp -R grade-guesser _site/grade-guesser
+          rm -rf _site/grade-guesser/tools
 
       - uses: actions/upload-pages-artifact@v3
         with:
